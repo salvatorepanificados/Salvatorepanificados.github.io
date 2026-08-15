@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Salvatore | Panadería Artesanal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: #f6f0e7;
+      color: #3d3027;
+    }
+
+    header {
+      background: #3d3027;
+      color: #f6f0e7;
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    header h1 {
+      font-size: 42px;
+      letter-spacing: 3px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 20px;
+      background: #e9ddcd;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .envio {
+      margin-top: 22px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .categoria {
+      margin-bottom: 45px;
+    }
+
+    .categoria h2 {
+      border-bottom: 2px solid #b59b7b;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .producto {
+      background: #fffaf3;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .producto h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .producto p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .precio {
+      font-weight: bold;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      background: #3d3027;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #carrito {
+      background: #fffaf3;
+      border-radius: 12px;
+      padding: 25px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    #listaCarrito {
+      margin: 15px 0;
+      line-height: 1.8;
+    }
+
+    .total {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .whatsapp {
+      background: #4f7d50;
+    }
+
+    footer {
+      background: #3d3027;
+      color: #f6f0e7;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    .nota {
+      font-size: 13px;
+      margin-top: 10px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>SALVATORE</h1>
+  <p>Panadería Artesanal</p>
+</header>
+
+<section class="hero">
+  <h2>Hecho artesanalmente para disfrutar en casa</h2>
+
+  <p>
+    Panes, prepizzas y productos artesanales elaborados
+    con dedicación en Salvatore.
+  </p>
+
+  <div class="envio">
+    🚚 Envío GRATIS desde $30.000
+  </div>
+
+  <p class="nota">
+    Cobertura: Godoy Cruz · Maipú · Guaymallén · Dorrego
+  </p>
+</section>
+
+<main class="contenedor">
+
+  <section class="categoria">
+    <h2>🍞 Panes</h2>
+
+    <div class="productos">
+
+      <div class="producto">
+        <h3>Pan de molde</h3>
+        <p>Pan artesanal de molde.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Pan de molde', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Pan integral</h3>
+        <p>Pan elaborado con harina integral.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Pan integral', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Pan de masa madre</h3>
+        <p>Pan artesanal de fermentación natural.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Pan de masa madre', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Pan multicereal</h3>
+        <p>Pan elaborado con diferentes cereales.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Pan multicereal', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Pan para hamburguesas</h3>
+        <p>Pan artesanal para hamburguesas.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Pan para hamburguesas', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Ciabatta</h3>
+        <p>Pan artesanal de estilo italiano.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Ciabatta', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Baguette</h3>
+        <p>Pan artesanal de corteza crocante.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Baguette', 0)">
+          Agregar
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="categoria">
+    <h2>🍕 Prepizzas</h2>
+
+    <div class="productos">
+
+      <div class="producto">
+        <h3>Prepizza tradicional</h3>
+        <p>Base artesanal lista para preparar.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Prepizza tradicional', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Prepizza a la piedra</h3>
+        <p>Base artesanal para una pizza crocante.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Prepizza a la piedra', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Prepizza integral</h3>
+        <p>Elaborada con harina integral.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Prepizza integral', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Prepizza de masa madre</h3>
+        <p>Base de pizza elaborada con masa madre.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Prepizza de masa madre', 0)">
+          Agregar
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="categoria">
+    <h2>🥐 Panificados</h2>
+
+    <div class="productos">
+
+      <div class="producto">
+        <h3>Medialunas</h3>
+        <p>Medialunas artesanales.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Medialunas', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Focaccia</h3>
+        <p>Focaccia artesanal.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Focaccia', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Crackers integrales</h3>
+        <p>Crackers artesanales integrales.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Crackers integrales', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Chipá</h3>
+        <p>Chipá artesanal.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Chipá', 0)">
+          Agregar
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="categoria">
+    <h2>🍪 Dulces</h2>
+
+    <div class="productos">
+
+      <div class="producto">
+        <h3>Budines</h3>
+        <p>Budines artesanales.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Budines', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Cookies</h3>
+        <p>Cookies artesanales estilo bakery.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Cookies', 0)">
+          Agregar
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="categoria">
+    <h2>🌿 Sin harina de trigo</h2>
+
+    <p style="margin-bottom:20px;">
+      Productos elaborados sin harina de trigo.
+      No aptos para personas celíacas.
+    </p>
+
+    <div class="productos">
+
+      <div class="producto">
+        <h3>Pan de molde</h3>
+        <p>Elaborado sin harina de trigo.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Pan de molde sin harina de trigo', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Prepizzas</h3>
+        <p>Elaboradas sin harina de trigo.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Prepizzas sin harina de trigo', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Budines</h3>
+        <p>Elaborados sin harina de trigo.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Budines sin harina de trigo', 0)">
+          Agregar
+        </button>
+      </div>
+
+      <div class="producto">
+        <h3>Chipá</h3>
+        <p>Elaborado sin harina de trigo.</p>
+        <div class="precio">$0</div>
+        <button onclick="agregar('Chipá sin harina de trigo', 0)">
+          Agregar
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="carrito">
+
+    <h2>🛒 Tu pedido</h2>
+
+    <div id="listaCarrito">
+      Tu carrito está vacío.
+    </div>
+
+    <div class="total">
+      Total: $<span id="total">0</span>
+    </div>
+
+    <p id="mensajeEnvio">
+      El envío se calcula según la zona.
+    </p>
+
+    <br>
+
+    <button class="whatsapp" onclick="enviarWhatsApp()">
+      📲 Confirmar pedido por WhatsApp
+    </button>
+
+  </section>
+
+</main>
+
+<footer>
+  <h3>SALVATORE</h3>
+  <p>Panadería Artesanal</p>
+  <p class="nota">
+    Ingredientes nobles. Trabajo honesto. Calidad real.
+  </p>
+</footer>
+
+<script>
+
+  let carrito = [];
+
+  function agregar(nombre, precio) {
+
+    carrito.push({
+      nombre: nombre,
+      precio: precio
+    });
+
+    actualizarCarrito();
+
+    document.getElementById("carrito").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  function actualizarCarrito() {
+
+    const lista = document.getElementById("listaCarrito");
+    const totalElemento = document.getElementById("total");
+    const mensajeEnvio = document.getElementById("mensajeEnvio");
+
+    if (carrito.length === 0) {
+      lista.innerHTML = "Tu carrito está vacío.";
+      totalElemento.innerText = "0";
+      return;
+    }
+
+    let total = 0;
+    let texto = "";
+
+    carrito.forEach((producto, index) => {
+
+      total += producto.precio;
+
+      texto += `
+        <div>
+          ${index + 1}. ${producto.nombre}
+          — $${producto.precio.toLocaleString("es-AR")}
+        </div>
+      `;
+
+    });
+
+    lista.innerHTML = texto;
+
+    totalElemento.innerText =
+      total.toLocaleString("es-AR");
+
+    if (total >= 30000) {
+
+      mensajeEnvio.innerHTML =
+        "🚚 <strong>¡Envío GRATIS!</strong> Tu pedido supera los $30.000.";
+
+    } else {
+
+      mensajeEnvio.innerHTML =
+        "🚚 El costo de envío se informa según la zona.";
+
+    }
+  }
+
+  function enviarWhatsApp() {
+
+    if (carrito.length === 0) {
+
+      alert("Primero agregá algún producto al pedido.");
+
+      return;
+    }
+
+    let total = 0;
+
+    let mensaje =
+      "🥖 *NUEVO PEDIDO - SALVATORE*%0A%0A";
+
+    carrito.forEach((producto, index) => {
+
+      total += producto.precio;
+
+      mensaje +=
+        `${index + 1}. ${producto.nombre} - $${producto.precio}%0A`;
+
+    });
+
+    mensaje +=
+      `%0A*TOTAL: $${total}*%0A%0A`;
+
+    if (total >= 30000) {
+
+      mensaje +=
+        "🚚 Envío GRATIS%0A";
+
+    } else {
+
+      mensaje +=
+        "🚚 Envío a calcular según zona%0A";
+
+    }
+
+    mensaje +=
+      "%0AQuiero realizar este pedido.";
+
+    const telefono = "5492616855937";
+
+    const url =
+      "https://wa.me/" + telefono + "?text=" + mensaje;
+
+    window.open(url, "_blank");
+  }
+
+</script>
+
+</body>
+          </html>
