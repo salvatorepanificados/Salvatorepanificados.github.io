@@ -476,223 +476,239 @@
 
 <script>
 
-  let carrito = [];
+let carrito = [];
 
-  function agregar(nombre, precio) {
+function agregar(nombre, precio) {
 
-    const productoExistente = carrito.find(
-      producto => producto.nombre === nombre
-    );
+  let encontrado = false;
 
-    if (productoExistente) {
+  for (let i = 0; i < carrito.length; i++) {
 
-      productoExistente.cantidad++;
+    if (carrito[i].nombre === nombre) {
 
-    } else {
-
-      carrito.push({
-        nombre: nombre,
-        precio: precio,
-        cantidad: 1
-      });
+      carrito[i].cantidad = carrito[i].cantidad + 1;
+      encontrado = true;
+      break;
 
     }
 
-    actualizarCarrito();
-
-    document.getElementById("carrito").scrollIntoView({
-      behavior: "smooth"
-    });
   }
 
-  function aumentarCantidad(index) {
+  if (!encontrado) {
 
-    carrito[index].cantidad++;
-
-    actualizarCarrito();
-  }
-
-  function disminuirCantidad(index) {
-
-    carrito[index].cantidad--;
-
-    if (carrito[index].cantidad <= 0) {
-
-      carrito.splice(index, 1);
-
-    }
-
-    actualizarCarrito();
-  }
-
-  function actualizarCarrito() {
-
-    const lista = document.getElementById("listaCarrito");
-    const totalElemento = document.getElementById("total");
-    const mensajeEnvio = document.getElementById("mensajeEnvio");
-
-    if (carrito.length === 0) {
-
-      lista.innerHTML = "Tu carrito está vacío.";
-
-      totalElemento.innerText = "0";
-
-      mensajeEnvio.innerHTML =
-        "🚚 El envío se calcula según la zona.";
-
-      return;
-    }
-
-    let total = 0;
-    let texto = "";
-
-    carrito.forEach((producto, index) => {
-
-      const subtotal =
-        producto.precio * producto.cantidad;
-
-      total += subtotal;
-
-      texto += `
-        <div style="
-          display:flex;
-          justify-content:space-between;
-          align-items:center;
-          gap:12px;
-          padding:12px 0;
-          border-bottom:1px solid #e5d8c8;
-        ">
-
-          <div style="flex:1;">
-            <strong>${producto.nombre}</strong>
-            <br>
-
-            <small>
-              $${producto.precio.toLocaleString("es-AR")} c/u
-            </small>
-          </div>
-
-          <div style="
-            display:flex;
-            align-items:center;
-            gap:8px;
-          ">
-
-            <button
-              onclick="disminuirCantidad(${index})"
-              style="
-                width:34px;
-                height:34px;
-                padding:0;
-                border-radius:50%;
-                font-size:20px;
-              "
-            >
-              −
-            </button>
-
-            <strong style="
-              min-width:25px;
-              text-align:center;
-            ">
-              ${producto.cantidad}
-            </strong>
-
-            <button
-              onclick="aumentarCantidad(${index})"
-              style="
-                width:34px;
-                height:34px;
-                padding:0;
-                border-radius:50%;
-                font-size:20px;
-              "
-            >
-              +
-            </button>
-
-          </div>
-
-          <strong>
-            $${subtotal.toLocaleString("es-AR")}
-          </strong>
-
-        </div>
-      `;
-
+    carrito.push({
+      nombre: nombre,
+      precio: precio,
+      cantidad: 1
     });
 
-    lista.innerHTML = texto;
+  }
 
-    totalElemento.innerText =
-      total.toLocaleString("es-AR");
+  actualizarCarrito();
 
-    if (total >= 30000) {
+  document.getElementById("carrito").scrollIntoView({
+    behavior: "smooth"
+  });
 
-      mensajeEnvio.innerHTML =
-        "🚚 <strong>¡Envío GRATIS!</strong> Tu pedido supera los $30.000.";
+}
 
-    } else {
 
-      mensajeEnvio.innerHTML =
-        "🚚 El costo de envío se informa según la zona.";
+function aumentarCantidad(indice) {
 
-    }
+  carrito[indice].cantidad++;
+
+  actualizarCarrito();
+
+}
+
+
+function disminuirCantidad(indice) {
+
+  carrito[indice].cantidad--;
+
+  if (carrito[indice].cantidad <= 0) {
+
+    carrito.splice(indice, 1);
 
   }
 
-  function enviarWhatsApp() {
+  actualizarCarrito();
 
-    if (carrito.length === 0) {
+}
 
-      alert("Primero agregá algún producto al pedido.");
 
-      return;
-    }
+function actualizarCarrito() {
 
-    let total = 0;
+  let lista = document.getElementById("listaCarrito");
 
-    let mensaje =
-      "🥖 *NUEVO PEDIDO - SALVATORE*%0A%0A";
+  let totalElemento = document.getElementById("total");
 
-    carrito.forEach((producto, index) => {
+  let mensajeEnvio = document.getElementById("mensajeEnvio");
 
-      const subtotal =
-        producto.precio * producto.cantidad;
 
-      total += subtotal;
+  if (carrito.length === 0) {
 
-      mensaje +=
-        `${index + 1}. ${producto.nombre} x${producto.cantidad} - $${subtotal.toLocaleString("es-AR")}%0A`;
+    lista.innerHTML = "Tu carrito está vacío.";
 
-    });
+    totalElemento.innerHTML = "0";
+
+    mensajeEnvio.innerHTML =
+      "🚚 El envío se calcula según la zona.";
+
+    return;
+
+  }
+
+
+  let total = 0;
+
+  let contenido = "";
+
+
+  for (let i = 0; i < carrito.length; i++) {
+
+    let producto = carrito[i];
+
+    let subtotal =
+      producto.precio * producto.cantidad;
+
+    total = total + subtotal;
+
+
+    contenido +=
+
+      "<div style='padding:12px 0; border-bottom:1px solid #e5d8c8;'>" +
+
+        "<strong>" +
+        producto.nombre +
+        "</strong>" +
+
+        "<br>" +
+
+        "<small>$" +
+        producto.precio.toLocaleString("es-AR") +
+        " c/u</small>" +
+
+        "<div style='display:flex; align-items:center; gap:10px; margin-top:8px;'>" +
+
+          "<button onclick='disminuirCantidad(" + i + ")' " +
+          "style='width:40px; padding:8px;'>−</button>" +
+
+          "<strong>" +
+          producto.cantidad +
+          "</strong>" +
+
+          "<button onclick='aumentarCantidad(" + i + ")' " +
+          "style='width:40px; padding:8px;'>+</button>" +
+
+          "<strong style='margin-left:auto;'>" +
+          "$" +
+          subtotal.toLocaleString("es-AR") +
+          "</strong>" +
+
+        "</div>" +
+
+      "</div>";
+
+  }
+
+
+  lista.innerHTML = contenido;
+
+
+  totalElemento.innerHTML =
+    total.toLocaleString("es-AR");
+
+
+  if (total >= 30000) {
+
+    mensajeEnvio.innerHTML =
+      "🚚 <strong>¡Envío GRATIS!</strong> Tu pedido supera los $30.000.";
+
+  } else {
+
+    mensajeEnvio.innerHTML =
+      "🚚 El costo de envío se informa según la zona.";
+
+  }
+
+}
+
+
+function enviarWhatsApp() {
+
+  if (carrito.length === 0) {
+
+    alert("Primero agregá algún producto al pedido.");
+
+    return;
+
+  }
+
+
+  let total = 0;
+
+  let mensaje =
+    "🥖 NUEVO PEDIDO - SALVATORE\n\n";
+
+
+  for (let i = 0; i < carrito.length; i++) {
+
+    let producto = carrito[i];
+
+    let subtotal =
+      producto.precio * producto.cantidad;
+
+    total = total + subtotal;
+
 
     mensaje +=
-      `%0A*TOTAL: $${total.toLocaleString("es-AR")}*%0A%0A`;
-
-    if (total >= 30000) {
-
-      mensaje +=
-        "🚚 Envío GRATIS%0A";
-
-    } else {
-
-      mensaje +=
-        "🚚 Envío a calcular según zona%0A";
-
-    }
-
-    mensaje +=
-      "%0AQuiero realizar este pedido.";
-
-    const telefono = "5492616855937";
-
-    const url =
-      "https://wa.me/" + telefono + "?text=" + mensaje;
-
-    window.open(url, "_blank");
+      (i + 1) +
+      ". " +
+      producto.nombre +
+      " x" +
+      producto.cantidad +
+      " - $" +
+      subtotal.toLocaleString("es-AR") +
+      "\n";
 
   }
+
+
+  mensaje +=
+    "\nTOTAL: $" +
+    total.toLocaleString("es-AR") +
+    "\n\n";
+
+
+  if (total >= 30000) {
+
+    mensaje += "🚚 Envío GRATIS\n";
+
+  } else {
+
+    mensaje += "🚚 Envío a calcular según zona\n";
+
+  }
+
+
+  mensaje +=
+    "\nQuiero realizar este pedido.";
+
+
+  let telefono = "5492616855937";
+
+
+  let url =
+    "https://wa.me/" +
+    telefono +
+    "?text=" +
+    encodeURIComponent(mensaje);
+
+
+  window.open(url, "_blank");
+
+}
 
 </script>
 
