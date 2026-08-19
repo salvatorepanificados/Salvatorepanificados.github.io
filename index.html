@@ -428,16 +428,49 @@
 
   function agregar(nombre, precio) {
 
-    carrito.push({
-      nombre: nombre,
-      precio: precio
-    });
+    const productoExistente = carrito.find(
+      producto => producto.nombre === nombre
+    );
+
+    if (productoExistente) {
+
+      productoExistente.cantidad++;
+
+    } else {
+
+      carrito.push({
+        nombre: nombre,
+        precio: precio,
+        cantidad: 1
+      });
+
+    }
 
     actualizarCarrito();
 
     document.getElementById("carrito").scrollIntoView({
       behavior: "smooth"
     });
+  }
+
+  function aumentarCantidad(index) {
+
+    carrito[index].cantidad++;
+
+    actualizarCarrito();
+  }
+
+  function disminuirCantidad(index) {
+
+    carrito[index].cantidad--;
+
+    if (carrito[index].cantidad <= 0) {
+
+      carrito.splice(index, 1);
+
+    }
+
+    actualizarCarrito();
   }
 
   function actualizarCarrito() {
@@ -451,6 +484,9 @@
       lista.innerHTML = "Tu carrito está vacío.";
       totalElemento.innerText = "0";
 
+      mensajeEnvio.innerHTML =
+        "🚚 El envío se calcula según la zona.";
+
       return;
     }
 
@@ -459,12 +495,74 @@
 
     carrito.forEach((producto, index) => {
 
-      total += producto.precio;
+      const subtotal =
+        producto.precio * producto.cantidad;
+
+      total += subtotal;
 
       texto += `
-        <div>
-          ${index + 1}. ${producto.nombre}
-          — $${producto.precio.toLocaleString("es-AR")}
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:12px;
+          padding:12px 0;
+          border-bottom:1px solid #e5d8c8;
+        ">
+
+          <div style="flex:1;">
+            <strong>${producto.nombre}</strong>
+            <br>
+            <small>
+              $${producto.precio.toLocaleString("es-AR")} c/u
+            </small>
+          </div>
+
+          <div style="
+            display:flex;
+            align-items:center;
+            gap:8px;
+          ">
+
+            <button
+              onclick="disminuirCantidad(${index})"
+              style="
+                width:34px;
+                height:34px;
+                padding:0;
+                border-radius:50%;
+                font-size:20px;
+              "
+            >
+              −
+            </button>
+
+            <strong style="
+              min-width:25px;
+              text-align:center;
+            ">
+              ${producto.cantidad}
+            </strong>
+
+            <button
+              onclick="aumentarCantidad(${index})"
+              style="
+                width:34px;
+                height:34px;
+                padding:0;
+                border-radius:50%;
+                font-size:20px;
+              "
+            >
+              +
+            </button>
+
+          </div>
+
+          <strong>
+            $${subtotal.toLocaleString("es-AR")}
+          </strong>
+
         </div>
       `;
 
@@ -486,7 +584,6 @@
         "🚚 El costo de envío se informa según la zona.";
 
     }
-
   }
 
   function enviarWhatsApp() {
@@ -501,19 +598,22 @@
     let total = 0;
 
     let mensaje =
-      "🥖 *NUEVO PEDIDO - SALVATORE*%0A%0A";
+      "🥖 NUEVO PEDIDO - SALVATORE%0A%0A";
 
     carrito.forEach((producto, index) => {
 
-      total += producto.precio;
+      const subtotal =
+        producto.precio * producto.cantidad;
+
+      total += subtotal;
 
       mensaje +=
-        `${index + 1}. ${producto.nombre} - $${producto.precio}%0A`;
+        ${index + 1}. ${producto.nombre} x${producto.cantidad} - $${subtotal.toLocaleString("es-AR")}%0A;
 
     });
 
     mensaje +=
-      `%0A*TOTAL: $${total}*%0A%0A`;
+      %0A*TOTAL: $${total.toLocaleString("es-AR")}*%0A%0A;
 
     if (total >= 30000) {
 
@@ -540,6 +640,5 @@
   }
 
 </script>
-
 </body>
 </html>
