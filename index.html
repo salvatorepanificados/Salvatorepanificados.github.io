@@ -225,7 +225,7 @@
         <h3>Pan lactal (molde)</h3>
         <p>1.250 kg · Rebanado</p>
         <div class="precio">$8.000</div>
-        <button onclick="alert('FUNCIONA')">
+        <button onclick="agregar('Pan lactal (molde)', 8000)">
           Agregar
         </button>
       </div>
@@ -480,21 +480,15 @@ let carrito = [];
 
 function agregar(nombre, precio) {
 
-  let encontrado = false;
+  let producto = carrito.find(function(item) {
+    return item.nombre === nombre;
+  });
 
-  for (let i = 0; i < carrito.length; i++) {
+  if (producto) {
 
-    if (carrito[i].nombre === nombre) {
+    producto.cantidad = producto.cantidad + 1;
 
-      carrito[i].cantidad = carrito[i].cantidad + 1;
-      encontrado = true;
-      break;
-
-    }
-
-  }
-
-  if (!encontrado) {
+  } else {
 
     carrito.push({
       nombre: nombre,
@@ -506,29 +500,25 @@ function agregar(nombre, precio) {
 
   actualizarCarrito();
 
-  document.getElementById("carrito").scrollIntoView({
-    behavior: "smooth"
-  });
-
 }
 
 
-function aumentarCantidad(indice) {
+function aumentarCantidad(index) {
 
-  carrito[indice].cantidad++;
+  carrito[index].cantidad++;
 
   actualizarCarrito();
 
 }
 
 
-function disminuirCantidad(indice) {
+function disminuirCantidad(index) {
 
-  carrito[indice].cantidad--;
+  carrito[index].cantidad--;
 
-  if (carrito[indice].cantidad <= 0) {
+  if (carrito[index].cantidad <= 0) {
 
-    carrito.splice(indice, 1);
+    carrito.splice(index, 1);
 
   }
 
@@ -545,6 +535,8 @@ function actualizarCarrito() {
 
   let mensajeEnvio = document.getElementById("mensajeEnvio");
 
+  let total = 0;
+
 
   if (carrito.length === 0) {
 
@@ -560,14 +552,10 @@ function actualizarCarrito() {
   }
 
 
-  let total = 0;
-
   let contenido = "";
 
 
-  for (let i = 0; i < carrito.length; i++) {
-
-    let producto = carrito[i];
+  carrito.forEach(function(producto, index) {
 
     let subtotal =
       producto.precio * producto.cantidad;
@@ -575,42 +563,65 @@ function actualizarCarrito() {
     total = total + subtotal;
 
 
-    contenido +=
+    contenido += `
 
-      "<div style='padding:12px 0; border-bottom:1px solid #e5d8c8;'>" +
+      <div style="
+        padding:15px 0;
+        border-bottom:1px solid #e5d8c8;
+      ">
 
-        "<strong>" +
-        producto.nombre +
-        "</strong>" +
+        <strong>
+          ${producto.nombre}
+        </strong>
 
-        "<br>" +
+        <br>
 
-        "<small>$" +
-        producto.precio.toLocaleString("es-AR") +
-        " c/u</small>" +
+        <small>
+          $${producto.precio.toLocaleString("es-AR")} c/u
+        </small>
 
-        "<div style='display:flex; align-items:center; gap:10px; margin-top:8px;'>" +
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-top:10px;
+        ">
 
-          "<button onclick='disminuirCantidad(" + i + ")' " +
-          "style='width:40px; padding:8px;'>−</button>" +
+          <button
+            onclick="disminuirCantidad(${index})"
+            style="
+              width:40px;
+              padding:8px;
+            "
+          >
+            −
+          </button>
 
-          "<strong>" +
-          producto.cantidad +
-          "</strong>" +
+          <strong>
+            ${producto.cantidad}
+          </strong>
 
-          "<button onclick='aumentarCantidad(" + i + ")' " +
-          "style='width:40px; padding:8px;'>+</button>" +
+          <button
+            onclick="aumentarCantidad(${index})"
+            style="
+              width:40px;
+              padding:8px;
+            "
+          >
+            +
+          </button>
 
-          "<strong style='margin-left:auto;'>" +
-          "$" +
-          subtotal.toLocaleString("es-AR") +
-          "</strong>" +
+          <strong style="margin-left:auto;">
+            $${subtotal.toLocaleString("es-AR")}
+          </strong>
 
-        "</div>" +
+        </div>
 
-      "</div>";
+      </div>
 
-  }
+    `;
+
+  });
 
 
   lista.innerHTML = contenido;
@@ -646,15 +657,13 @@ function enviarWhatsApp() {
   }
 
 
-  let total = 0;
-
   let mensaje =
     "🥖 NUEVO PEDIDO - SALVATORE\n\n";
 
+  let total = 0;
 
-  for (let i = 0; i < carrito.length; i++) {
 
-    let producto = carrito[i];
+  carrito.forEach(function(producto, index) {
 
     let subtotal =
       producto.precio * producto.cantidad;
@@ -663,7 +672,7 @@ function enviarWhatsApp() {
 
 
     mensaje +=
-      (i + 1) +
+      (index + 1) +
       ". " +
       producto.nombre +
       " x" +
@@ -672,28 +681,29 @@ function enviarWhatsApp() {
       subtotal.toLocaleString("es-AR") +
       "\n";
 
-  }
+  });
 
 
   mensaje +=
     "\nTOTAL: $" +
-    total.toLocaleString("es-AR") +
-    "\n\n";
+    total.toLocaleString("es-AR");
 
 
   if (total >= 30000) {
 
-    mensaje += "🚚 Envío GRATIS\n";
+    mensaje +=
+      "\n🚚 Envío GRATIS";
 
   } else {
 
-    mensaje += "🚚 Envío a calcular según zona\n";
+    mensaje +=
+      "\n🚚 Envío a calcular según zona";
 
   }
 
 
   mensaje +=
-    "\nQuiero realizar este pedido.";
+    "\n\nQuiero realizar este pedido.";
 
 
   let telefono = "5492616855937";
