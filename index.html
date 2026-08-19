@@ -6,6 +6,10 @@
 
   <title>Salvatore | Panadería Artesanal</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -14,7 +18,7 @@
     }
 
     body {
-      font-family: Georgia, serif;
+      font-family: 'Montserrat', sans-serif;
       background: #f6f0e7;
       color: #3d3027;
     }
@@ -27,14 +31,17 @@
     }
 
     header h1 {
-      font-size: 42px;
-      letter-spacing: 3px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: 4px;
     }
 
     header p {
-      margin-top: 8px;
+      margin-top: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
       font-style: italic;
-      font-size: 18px;
     }
 
     .hero {
@@ -44,7 +51,9 @@
     }
 
     .hero h2 {
-      font-size: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
       margin-bottom: 12px;
     }
 
@@ -56,7 +65,7 @@
 
     .envio {
       margin-top: 22px;
-      font-weight: bold;
+      font-weight: 700;
       font-size: 18px;
     }
 
@@ -71,6 +80,9 @@
     }
 
     .categoria h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
       border-bottom: 2px solid #b59b7b;
       padding-bottom: 8px;
       margin-bottom: 20px;
@@ -90,8 +102,10 @@
     }
 
     .producto h3 {
+      font-family: 'Cormorant Garamond', serif;
       margin-bottom: 8px;
-      font-size: 20px;
+      font-size: 24px;
+      font-weight: 700;
     }
 
     .producto p {
@@ -101,7 +115,7 @@
     }
 
     .precio {
-      font-weight: bold;
+      font-weight: 700;
       font-size: 19px;
       margin-bottom: 12px;
     }
@@ -113,6 +127,7 @@
       padding: 12px;
       background: #3d3027;
       color: white;
+      font-family: 'Montserrat', sans-serif;
       font-size: 15px;
       cursor: pointer;
     }
@@ -127,6 +142,11 @@
       padding: 25px;
       margin-top: 20px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    #carrito h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
     }
 
     #listaCarrito {
@@ -152,6 +172,11 @@
       margin-top: 40px;
     }
 
+    footer h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+    }
+
     .nota {
       font-size: 13px;
       margin-top: 10px;
@@ -168,90 +193,71 @@
 </header>
 
 <section class="hero">
-  <h2
-    >Hecho con cuidado, pensado para tu familia.</h2>
+
+  <h2>Hecho con cuidado, pensado para tu familia.</h2>
 
   <p>
-    Panes, prepizzas y productos artesanales hechos cada dia con ingredientes nobles y mucho cuidado.
+    Panes, prepizzas y productos artesanales hechos cada día
+    con ingredientes nobles y mucho cuidado.
   </p>
 
-  <      </div>div class="envio">
+  <div class="envio">
     🚚 Envío GRATIS desde $30.000
   </div>
 
   <p class="nota">
     Cobertura: Godoy Cruz · Maipú · Guaymallén · Dorrego
   </p>
+
 </section>
 
 <main class="contenedor">
 
   <section class="categoria">
-    <h2>🍞 Panes artesanales.</h2>
+    <h2>🥖 Panes artesanales</h2>
 
     <div class="productos">
 
       <div class="producto">
-        <h3>Pan de molde</h3>
-        <p>Pan artesanal de molde.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Pan de molde', 0)">
-          Agregar
-        </button>
+        <h3>Pan lactal (molde)</h3>
+        <p>1.250 kg · Rebanado</p>
+        <div class="precio">$8.000</div>
+        <button onclick="agregar('Pan lactal (molde)', 8000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Pan integral</h3>
-        <p>Pan elaborado con harina integral.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Pan integral', 0)">
-          Agregar
-        </button>
+        <h3>Pan integral (molde)</h3>
+        <p>1.250 kg · Rebanado</p>
+        <div class="precio">$8.000</div>
+        <button onclick="agregar('Pan integral (molde)', 8000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Pan de masa madre</h3>
-        <p>Pan artesanal de fermentación natural.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Pan de masa madre', 0)">
-          Agregar
-        </button>
+        <h3>Pan molde de masa madre</h3>
+        <p>1.250 kg · Rebanado</p>
+        <div class="precio">$8.000</div>
+        <button onclick="agregar('Pan molde de masa madre', 8000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Pan multicereal</h3>
-        <p>Pan elaborado con diferentes cereales.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Pan multicereal', 0)">
-          Agregar
-        </button>
+        <h3>Pan multicereal (molde)</h3>
+        <p>1.250 kg · Rebanado</p>
+        <div class="precio">$8.000</div>
+        <button onclick="agregar('Pan multicereal (molde)', 8000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Pan para hamburguesas</h3>
-        <p>Pan artesanal para hamburguesas.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Pan para hamburguesas', 0)">
-          Agregar
-        </button>
+        <h3>Pan de campo (masa madre)</h3>
+        <p>Pan artesanal de masa madre.</p>
+        <div class="precio">$5.000</div>
+        <button onclick="agregar('Pan de campo (masa madre)', 5000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Ciabatta</h3>
-        <p>Pan artesanal de estilo italiano.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Ciabatta', 0)">
-          Agregar
-        </button>
-      </div>
-
-      <div class="producto">
-        <h3>Baguette</h3>
-        <p>Pan artesanal de corteza crocante.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Baguette', 0)">
-          Agregar
-        </button>
+        <h3>Ciabattas x 6 unidades</h3>
+        <p>20 × 10</p>
+        <div class="precio">$5.000</div>
+        <button onclick="agregar('Ciabattas x 6 unidades', 5000)">Agregar</button>
       </div>
 
     </div>
@@ -263,158 +269,116 @@
     <div class="productos">
 
       <div class="producto">
-        <h3>Prepizza tradicional</h3>
+        <h3>Prepizza casera x 3</h3>
         <p>Base artesanal lista para preparar.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Prepizza tradicional', 0)">
-          Agregar
-        </button>
-
-
-      <div class="producto">
-        <h3>Prepizza a la piedra</h3>
-        <p>Base artesanal para una pizza crocante.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Prepizza a la piedra', 0)">
-          Agregar
-        </button>
+        <div class="precio">$3.000</div>
+        <button onclick="agregar('Prepizza casera x 3', 3000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Prepizza integral</h3>
-        <p>Elaborada con harina integral.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Prepizza integral', 0)">
-          Agregar
-        </button>
+        <h3>Prepizza de masa madre x 3</h3>
+        <p>Base elaborada con masa madre.</p>
+        <div class="precio">$5.000</div>
+        <button onclick="agregar('Prepizza de masa madre x 3', 5000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Prepizza de masa madre</h3>
-        <p>Base de pizza elaborada con masa madre.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Prepizza de masa madre', 0)">
-          Agregar
-        </button>
+        <h3>Prepizza integral x 3</h3>
+        <p>Base elaborada con harina integral.</p>
+        <div class="precio">$5.000</div>
+        <button onclick="agregar('Prepizza integral x 3', 5000)">Agregar</button>
       </div>
 
     </div>
   </section>
 
   <section class="categoria">
-    <h2>🥐 Panificados especiales</h2>
+    <h2>✨ Productos especiales</h2>
 
     <div class="productos">
 
       <div class="producto">
-        <h3>Medialunas</h3>
-        <p>Medialunas artesanales.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Medialunas', 0)">
-          Agregar
-        </button>
+        <h3>Medialunas x 6</h3>
+        <p>100% manteca.</p>
+        <div class="precio">$5.000</div>
+        <button onclick="agregar('Medialunas x 6', 5000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Focaccia</h3>
-        <p>Focaccia artesanal.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Focaccia', 0)">
-          Agregar
-        </button>
+        <h3>Alfajores Maicena x 6</h3>
+        <p>Alfajores grandes.</p>
+        <div class="precio">$9.000</div>
+        <button onclick="agregar('Alfajores Maicena x 6', 9000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Crackers integrales</h3>
-        <p>Crackers artesanales integrales.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Crackers integrales', 0)">
-          Agregar
-        </button>
+        <h3>Palmeritas x 500 g</h3>
+        <p>100% manteca.</p>
+        <div class="precio">$8.000</div>
+        <button onclick="agregar('Palmeritas x 500 g', 8000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Chipá</h3>
-        <p>Chipá artesanal.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Chipá', 0)">
-          Agregar
-        </button>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="categoria">
-    <h2>🍪 Dulces</h2>
-
-    <div class="productos">
-
-      <div class="producto">
-        <h3>Budines</h3>
+        <h3>Budines x 300 g</h3>
         <p>Budines artesanales.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Budines', 0)">
-          Agregar
-        </button>
+        <div class="precio">$4.800</div>
+        <button onclick="agregar('Budines x 300 g', 4800)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Cookies</h3>
+        <h3>Cookies x 4</h3>
         <p>Cookies artesanales estilo bakery.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Cookies', 0)">
-          Agregar
-        </button>
+        <div class="precio">$6.000</div>
+        <button onclick="agregar('Cookies x 4', 6000)">Agregar</button>
       </div>
 
     </div>
   </section>
 
   <section class="categoria">
-    <h2>🌿 Sin harina de trigo</h2>
 
-    <p style="margin-bottom:20px;">
-      Productos elaborados sin harina de trigo.
-      No aptos para personas celíacas.
+    <h2>🌾 Productos sin harina de trigo</h2>
+
+    <p style="margin-bottom:20px; line-height:1.6;">
+      Elaborados sin harina de trigo, pero en un espacio donde también
+      se manipulan productos con gluten. <strong>No aptos para personas celíacas.</strong>
     </p>
 
     <div class="productos">
 
       <div class="producto">
-        <h3>Pan de molde</h3>
+        <h3>Pan molde</h3>
+        <p>Rebanado · Elaborado sin harina de trigo.</p>
+        <div class="precio">$10.000</div>
+        <button onclick="agregar('Pan molde sin harina de trigo', 10000)">Agregar</button>
+      </div>
+
+      <div class="producto">
+        <h3>Pizza</h3>
+        <p>Elaborada sin harina de trigo.</p>
+        <div class="precio">$2.500</div>
+        <button onclick="agregar('Pizza sin harina de trigo', 2500)">Agregar</button>
+      </div>
+
+      <div class="producto">
+        <h3>Budín</h3>
         <p>Elaborado sin harina de trigo.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Pan de molde sin harina de trigo', 0)">
-          Agregar
-        </button>
+        <div class="precio">$6.000</div>
+        <button onclick="agregar('Budín sin harina de trigo', 6000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Prepizzas</h3>
-        <p>Elaboradas sin harina de trigo.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Prepizzas sin harina de trigo', 0)">
-          Agregar
-        </button>
-      </div>
-
-      <div class="producto">
-        <h3>Budines</h3>
+        <h3>Alfajores x 6</h3>
         <p>Elaborados sin harina de trigo.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Budines sin harina de trigo', 0)">
-          Agregar
-        </button>
+        <div class="precio">$9.000</div>
+        <button onclick="agregar('Alfajores x 6 sin harina de trigo', 9000)">Agregar</button>
       </div>
 
       <div class="producto">
-        <h3>Chipá</h3>
+        <h3>Chipá x 6</h3>
         <p>Elaborado sin harina de trigo.</p>
-        <div class="precio">$0</div>
-        <button onclick="agregar('Chipá sin harina de trigo', 0)">
-          Agregar
-        </button>
+        <div class="precio">$10.000</div>
+        <button onclick="agregar('Chipá x 6 sin harina de trigo', 10000)">Agregar</button>
       </div>
 
     </div>
@@ -447,11 +411,15 @@
 </main>
 
 <footer>
+
   <h3>SALVATORE</h3>
+
   <p>Panadería Artesanal</p>
+
   <p class="nota">
     Ingredientes nobles. Trabajo honesto. Calidad real.
   </p>
+
 </footer>
 
 <script>
@@ -479,8 +447,10 @@
     const mensajeEnvio = document.getElementById("mensajeEnvio");
 
     if (carrito.length === 0) {
+
       lista.innerHTML = "Tu carrito está vacío.";
       totalElemento.innerText = "0";
+
       return;
     }
 
@@ -516,6 +486,7 @@
         "🚚 El costo de envío se informa según la zona.";
 
     }
+
   }
 
   function enviarWhatsApp() {
@@ -565,9 +536,10 @@
       "https://wa.me/" + telefono + "?text=" + mensaje;
 
     window.open(url, "_blank");
+
   }
 
 </script>
 
 </body>
-          </html>
+</html>
